@@ -1,0 +1,34 @@
+=== Onyxia namespace: user-m-anane-ece | 2026-11-11 17:12:53 CET | etape: 03_trino_gold ===
+  trino_version
+0           480
+[ 1.94 s] CREATE SCHEMA IF NOT EXISTS lakehouse.bike_gold
+[27.05 s] CREATE OR REPLACE TABLE lakehouse.bike_gold.hourly_profile AS
+[ 7.80 s] CREATE OR REPLACE TABLE lakehouse.bike_gold.weather_impact AS
+            Table
+0  hourly_profile
+1  weather_impact
+
+Jeu de donnees final lakehouse.bike_gold.weather_impact :
+day_type  user_type weather_group  n_hours  avg_rentals_per_hour  expected_if_clear  pct_change_vs_clear
+ workday     casual         clear     7632                 28.79              28.79                  0.0
+ workday     casual          mist     3191                 22.51              28.54                -21.1
+ workday     casual     rain_snow     1042                 11.26              29.17                -61.4
+ workday registered         clear     7632                179.67             179.67                  0.0
+ workday registered          mist     3191                160.50             177.56                 -9.6
+ workday registered     rain_snow     1042                101.49             187.62                -45.9
+ workday      total         clear     7632                208.46             208.46                  0.0
+ workday      total          mist     3191                183.01             206.09                -11.2
+ workday      total     rain_snow     1042                112.75             216.80                -48.0
+     off     casual         clear     3781                 64.27              64.27                  0.0
+     off     casual          mist     1353                 46.32              57.84                -19.9
+     off     casual     rain_snow      380                 29.09              67.92                -57.2
+     off registered         clear     3781                133.35             133.35                  0.0
+     off registered          mist     1353                110.36             122.91                -10.2
+     off registered     rain_snow      380                 78.98             139.23                -43.3
+     off      total         clear     3781                197.62             197.62                  0.0
+     off      total          mist     1353                156.68             180.75                -13.3
+     off      total     rain_snow      380                108.07             207.14                -47.8
+
+Lecture du resultat final : 1.00 s
+Export CSV : s3://user-m-anane-ece/bigdata_project/processed/weather_impact.csv
+=== fin 03_trino_gold | code retour 0 | duree totale 43793 ms | 2026-11-11 17:13:36 CET ===

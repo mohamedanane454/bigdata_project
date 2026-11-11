@@ -26,12 +26,13 @@ def sql(query):
 
 print(sql("SELECT version() AS trino_version"))
 script = Path(__file__).with_suffix(".sql").read_text()
-statements = [s.strip() for s in script.split(";")
-              if s.strip() and not all(line.startswith("--") for line in s.strip().splitlines())]
+# on retire les lignes de commentaire, puis on decoupe sur ";"
+code = "\n".join(line for line in script.splitlines() if not line.strip().startswith("--"))
+statements = [s.strip() for s in code.split(";") if s.strip()]
 for stmt in statements:
     t = time.time()
     sql(stmt)
-    title = next(line for line in stmt.splitlines() if not line.startswith("--"))
+    title = stmt.splitlines()[0]
     print(f"[{time.time() - t:5.2f} s] {title}")
 
 print(sql("SHOW TABLES FROM lakehouse.bike_gold"))

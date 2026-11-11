@@ -1,0 +1,25 @@
+=== Onyxia namespace: user-m-anane-ece | 2026-11-11 17:14:22 CET | etape: 04_verify_duckdb ===
+DuckDB 2.0.0 : calcul depuis le CSV brut en 1.56 s
+day_type  user_type weather_group  n_hours_duckdb  n_hours_trino  pct_change_vs_clear_duckdb  pct_change_vs_clear_trino
+     off     casual         clear            3781           3781                        -0.0                        0.0
+     off     casual          mist            1353           1353                       -19.9                      -19.9
+     off     casual     rain_snow             380            380                       -57.2                      -57.2
+     off registered         clear            3781           3781                        -0.0                        0.0
+     off registered          mist            1353           1353                       -10.2                      -10.2
+     off registered     rain_snow             380            380                       -43.3                      -43.3
+     off      total         clear            3781           3781                         0.0                        0.0
+     off      total          mist            1353           1353                       -13.3                      -13.3
+     off      total     rain_snow             380            380                       -47.8                      -47.8
+ workday     casual         clear            7632           7632                         0.0                        0.0
+ workday     casual          mist            3191           3191                       -21.1                      -21.1
+ workday     casual     rain_snow            1042           1042                       -61.4                      -61.4
+ workday registered         clear            7632           7632                         0.0                        0.0
+ workday registered          mist            3191           3191                        -9.6                       -9.6
+ workday registered     rain_snow            1042           1042                       -45.9                      -45.9
+ workday      total         clear            7632           7632                        -0.0                        0.0
+ workday      total          mist            3191           3191                       -11.2                      -11.2
+ workday      total     rain_snow            1042           1042                       -48.0                      -48.0
+
+Lignes comparees : 18 | ecart maximal sur toutes les colonnes : 0.0
+VERIFICATION OK : DuckDB (depuis le CSV brut) et Trino (depuis Iceberg) donnent le meme resultat
+=== fin 04_verify_duckdb | code retour 0 | duree totale 3829 ms | 2026-11-11 17:14:26 CET ===

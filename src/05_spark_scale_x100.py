@@ -15,7 +15,7 @@ T0 = time.time()
 
 POLARIS_URI = os.environ["POLARIS_URI"]
 spark = (
-    SparkSession.builder.appName("bigdata-project-x100").master("local[*]")
+    SparkSession.builder.appName("bigdata-project-x100").master("local[2]")
     .config("spark.hadoop.fs.s3a.endpoint", f"https://{os.environ['AWS_S3_ENDPOINT']}")
     .config("spark.hadoop.fs.s3a.access.key", os.environ["AWS_ACCESS_KEY_ID"])
     .config("spark.hadoop.fs.s3a.secret.key", os.environ["AWS_SECRET_ACCESS_KEY"])

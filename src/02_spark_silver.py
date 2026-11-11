@@ -23,7 +23,7 @@ def make_session():
     """Session Spark reliee a S3 (Onyxia) et au catalogue REST Polaris, comme au module 09."""
     s = (
         SparkSession.builder.appName("bigdata-project-silver")
-        .master("local[*]")
+        .master("local[2]")
         .config("spark.hadoop.fs.s3a.endpoint", f"https://{os.environ['AWS_S3_ENDPOINT']}")
         .config("spark.hadoop.fs.s3a.access.key", os.environ["AWS_ACCESS_KEY_ID"])
         .config("spark.hadoop.fs.s3a.secret.key", os.environ["AWS_SECRET_ACCESS_KEY"])
@@ -146,13 +146,8 @@ silver.writeTo("polaris.bike_silver.hourly").partitionedBy(F.col("year")).create
  .writeTo("polaris.bike_silver.quality_report").createOrReplace())
 
 print(f"Transformation + ecriture Iceberg : {time.time() - T1:.1f} s")
-print("Tables du namespace polaris.bike_silver :")
-spark.sql("SHOW TABLES IN polaris.bike_silver").show(truncate=False)
-spark.sql("""
-    SELECT weather_group, count(*) AS hours, sum(cnt) AS rentals
-    FROM polaris.bike_silver.hourly GROUP BY weather_group ORDER BY hours DESC
-""").show()
-spark.sql("SELECT snapshot_id, committed_at, operation FROM polaris.bike_silver.hourly.snapshots").show(truncate=False)
-spark.sql("SELECT partition, record_count, file_size_in_bytes FROM polaris.bike_silver.hourly.files").show(truncate=False)
+n_silver = spark.table("polaris.bike_silver.hourly").count()
+print(f"Tables ecrites dans Polaris : polaris.bike_silver.hourly ({n_silver} lignes, partitionnee par year), "
+      f"polaris.bike_silver.quality_report ({len(checks)} controles)")
 print(f"Duree totale du job Spark : {time.time() - T0:.1f} s")
 spark.stop()

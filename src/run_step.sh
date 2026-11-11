@@ -15,7 +15,8 @@ LOG="$PROJECT_DIR/evidence/logs/$STEP.log"
   case "$STEP" in
     *.sh) bash "$SRC/$STEP" ;;
     02_*|05_*)
-      spark-submit --master 'local[*]' --driver-memory 600m --conf spark.sql.shuffle.partitions=4 \
+      spark-submit --master 'local[2]' --driver-memory 512m --conf spark.sql.shuffle.partitions=4 --conf spark.ui.enabled=false \
+        --conf "spark.driver.extraJavaOptions=-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=64m -XX:MaxDirectMemorySize=128m -Xss512k" \
         --packages org.apache.iceberg:iceberg-spark-runtime-4.1_2.13:1.11.0 \
         --conf spark.ui.showConsoleProgress=false \
         "$SRC/$STEP.py" 2> "$PROJECT_DIR/evidence/logs/$STEP.spark-stderr.log" ;;
