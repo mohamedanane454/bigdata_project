@@ -56,12 +56,18 @@ bench("DuckDB : CSV S3 -> nettoyage -> Parquet S3",
       lambda: con.execute(f"COPY ({DUCK_SILVER}) TO "
                           f"'{os.environ['S3_PROCESSED']}/alt_duckdb/hourly.parquet' (FORMAT parquet)"))
 
+# Meme logique que 03_trino_gold.sql, mais ecrite avec UNION ALL au lieu de UNNEST a deux tableaux
+# (syntaxe propre a Trino, refusee par DuckDB) pour lancer exactement le meme SQL sur les deux moteurs.
 QUERY = """
-    WITH p AS (
-        SELECT day_type, hr, weather_group, t.user_type, count(*) AS n, avg(t.rentals) AS a
-        FROM {table} CROSS JOIN UNNEST(ARRAY['casual', 'registered', 'total'],
-                                       ARRAY[casual, registered, cnt]) AS t(user_type, rentals)
-        GROUP BY 1, 2, 3, 4
+    WITH t AS (
+        SELECT day_type, hr, weather_group, 'casual' AS user_type, casual AS rentals FROM {table}
+        UNION ALL
+        SELECT day_type, hr, weather_group, 'registered', registered FROM {table}
+        UNION ALL
+        SELECT day_type, hr, weather_group, 'total', cnt FROM {table}
+    ), p AS (
+        SELECT day_type, hr, weather_group, user_type, count(*) AS n, avg(rentals) AS a
+        FROM t GROUP BY 1, 2, 3, 4
     ), c AS (SELECT day_type, hr, user_type, a AS ca FROM p WHERE weather_group = 'clear')
     SELECT p.day_type, p.user_type, p.weather_group, sum(p.n) AS n_hours,
            round(100 * (sum(p.n * p.a) / sum(p.n * c.ca) - 1), 1) AS pct

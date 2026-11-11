@@ -1,0 +1,17 @@
+=== Onyxia namespace: user-m-anane-ece | 2026-11-11 17:15:17 CET | etape: 05_spark_scale_x100 ===
+Spark 4.1.1 pret en 6.1 s
+Ecriture de hourly_x100 : 49.8 s
++-------+------+
+| lignes|annees|
++-------+------+
+|1737900|   200|
++-------+------+
+
++--------+---------+
+|fichiers|taille_mo|
++--------+---------+
+|     200|     20.3|
++--------+---------+
+
+Duree totale du job Spark : 66.4 s
+=== fin 05_spark_scale_x100 | code retour 0 | duree totale 73036 ms | 2026-11-11 17:16:30 CET ===

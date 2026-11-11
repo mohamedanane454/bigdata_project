@@ -1,0 +1,20 @@
+=== Onyxia namespace: user-m-anane-ece | 2026-11-11 17:24:07 CET | etape: 06_benchmarks ===
+A. raw -> silver avec DuckDB (alternative a Spark)
+  DuckDB : CSV S3 -> nettoyage -> Parquet S3                   mediane  0.298 s
+B. requete finale (effet de la meteo)
+  Trino : Iceberg bike_silver.hourly (x1, ~17 000 lignes)      mediane  5.343 s
+  Trino : Iceberg bike_silver.hourly_x100 (~1,7 M lignes)      mediane 23.106 s
+  DuckDB : table en memoire (x1)                               mediane  0.018 s
+  DuckDB : table en memoire (x100)                             mediane  0.351 s
+
+x100 : nombre d'heures multiplie par [100.], ecart max sur le pourcentage = 0.0
+Fichiers Iceberg : x1 = 2 fichiers / 0.2 Mo ; x100 = 200 fichiers / 20.27 Mo
+
+                                                 mesure  mediane_s  min_s
+             DuckDB : CSV S3 -> nettoyage -> Parquet S3      0.298  0.267
+Trino : Iceberg bike_silver.hourly (x1, ~17 000 lignes)      5.343  5.158
+Trino : Iceberg bike_silver.hourly_x100 (~1,7 M lignes)     23.106 19.149
+                         DuckDB : table en memoire (x1)      0.018  0.017
+                       DuckDB : table en memoire (x100)      0.351  0.325
+Export : s3://user-m-anane-ece/bigdata_project/processed/benchmarks.csv
+=== fin 06_benchmarks | code retour 0 | duree totale 134826 ms | 2026-11-11 17:26:22 CET ===
