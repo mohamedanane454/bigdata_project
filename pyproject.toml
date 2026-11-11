@@ -1,0 +1,10 @@
+[project]
+name = "bigdata-project"
+version = "1.0.0"
+description = "Effet de la meteo sur les locations de velos (UCI Bike Sharing) - pipeline S3 / Spark / Iceberg-Polaris / Trino / DuckDB"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.1",
+    "pandas>=2.2",
+    "trino>=0.330",
+]
