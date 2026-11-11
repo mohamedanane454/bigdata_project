@@ -11,17 +11,17 @@ LOG="$PROJECT_DIR/evidence/logs/$STEP.log"
 
 {
   echo "=== Onyxia namespace: $KUBERNETES_NAMESPACE | $(TZ=Europe/Paris date '+%Y-%m-%d %H:%M:%S %Z') | etape: $STEP ==="
-  START=$(date +%s.%N)
+  START=$(date +%s%N)
   case "$STEP" in
     *.sh) bash "$SRC/$STEP" ;;
     02_*|05_*)
-      spark-submit --master 'local[*]' --driver-memory 1g \
+      spark-submit --master 'local[*]' --driver-memory 600m --conf spark.sql.shuffle.partitions=4 \
         --packages org.apache.iceberg:iceberg-spark-runtime-4.1_2.13:1.11.0 \
         --conf spark.ui.showConsoleProgress=false \
         "$SRC/$STEP.py" 2> "$PROJECT_DIR/evidence/logs/$STEP.spark-stderr.log" ;;
     *) (cd "$PROJECT_DIR" && uv run python "$SRC/$STEP.py") ;;
   esac
   RC=$?
-  END=$(date +%s.%N)
-  printf "=== fin %s | code retour %s | duree totale %.1f s | %s ===\n" "$STEP" "$RC" "$(echo "$END - $START" | bc)" "$(TZ=Europe/Paris date '+%Y-%m-%d %H:%M:%S %Z')"
+  END=$(date +%s%N)
+  printf "=== fin %s | code retour %s | duree totale %s ms | %s ===\n" "$STEP" "$RC" "$(( (END - START) / 1000000 ))" "$(TZ=Europe/Paris date '+%Y-%m-%d %H:%M:%S %Z')"
 } 2>&1 | tee "$LOG"

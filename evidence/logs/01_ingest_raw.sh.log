@@ -1,0 +1,27 @@
+=== Onyxia namespace: user-m-anane-ece | 2026-11-11 15:45:52 CET | etape: 01_ingest_raw.sh ===
+--- telechargement : https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
+b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401  bike_sharing_dataset.zip
+total 1476
+-rw-r--r-- 1 onyxia users  279992 2026-11-11 14:45 bike_sharing_dataset.zip
+-rw-r--r-- 1 onyxia users   57569 2013-12-20 12:10 day.csv
+-rw-r--r-- 1 onyxia users 1156736 2013-12-20 12:10 hour.csv
+-rw-r--r-- 1 onyxia users    5607 2013-12-20 13:29 Readme.txt
+--- taille des donnees brutes (octets)
+279992	bike_sharing_dataset.zip
+1156736	hour.csv
+57569	day.csv
+5607	Readme.txt
+1499904	total
+--- nombre de lignes (en-tete compris)
+  17380 hour.csv
+    732 day.csv
+  18112 total
+--- envoi vers s3://user-m-anane-ece/bigdata_project/raw/bike_sharing/
+2026-11-11 14:46:01       5607 Readme.txt
+2026-11-11 14:45:55     279992 bike_sharing_dataset.zip
+2026-11-11 14:45:59      57569 day.csv
+2026-11-11 14:45:57    1156736 hour.csv
+
+Total Objects: 4
+   Total Size: 1499904
+=== fin 01_ingest_raw.sh | code retour 0 | duree totale 10733 ms | 2026-11-11 15:46:03 CET ===

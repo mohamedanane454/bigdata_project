@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Etape 1 : telecharger le dataset UCI Bike Sharing et le deposer tel quel dans S3 (couche raw).
 set -euo pipefail
-: "${S3_RAW:?source src/00_env.sh d'abord}"
+: "${S3_RAW:?lancer via src/run_step.sh}"
 
 URL="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip"
 WORK="$(mktemp -d)"
