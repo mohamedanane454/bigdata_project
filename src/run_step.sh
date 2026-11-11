@@ -25,4 +25,5 @@ LOG="$PROJECT_DIR/evidence/logs/$STEP.log"
   RC=$?
   END=$(date +%s%N)
   printf "=== fin %s | code retour %s | duree totale %s ms | %s ===\n" "$STEP" "$RC" "$(( (END - START) / 1000000 ))" "$(TZ=Europe/Paris date '+%Y-%m-%d %H:%M:%S %Z')"
+  exit "$RC"
 } 2>&1 | tee "$LOG"
