@@ -13,7 +13,7 @@ trino:
       maxHeapSize: "700M"
     resources:
       requests:
-        cpu: 250m
+        cpu: 50m      # quota du namespace : 1 CPU demande en tout, 250m ne passait pas avec Polaris + VSCode
         memory: 224Mi
       limits:
         cpu: 1000m
