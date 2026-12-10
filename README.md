@@ -4,7 +4,7 @@
 
 **Prérequis :** service Onyxia `vscode-pyspark` (namespace `user-m-anane-ece`), profil AWS `default` à jour (script S3 du compte Onyxia), Polaris déployé (module 09, `k8s/polaris`) et Trino 480 déployé (module 10, `k8s/trino`) avec le secret `polaris-s3` à jour, fichier `/home/onyxia/work/polaris-lab/.polaris-credentials.env` (principaux `dev`/`analyst`), `uv`, `spark-submit` et `duckdb` (fournis par l'image).
 
-**Dataset :** UCI *Bike Sharing* (Capital Bikeshare, Washington DC, 2011-2012) – https://archive.ics.uci.edu/dataset/275/ (zip : https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip), licence CC BY 4.0, DOI 10.24432/C5W894, téléchargé le 11/11/2026, taille brute 1 499 904 octets (≈ 1,5 Mo : zip 279 992 o, hour.csv 1 156 736 o / 17 379 lignes, day.csv 57 569 o / 731 lignes, Readme.txt 5 607 o).
+**Dataset :** UCI *Bike Sharing* (Capital Bikeshare, Washington DC, 2011-2012) – https://archive.ics.uci.edu/dataset/275/ (zip : https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip), licence CC BY 4.0, DOI 10.24432/C5W894, téléchargé le 11/11/2026 puis de nouveau le 10/12/2026 (fichier identique, SHA-256 du zip `b70182d0…845401`), taille brute 1 499 904 octets (≈ 1,5 Mo : zip 279 992 o, hour.csv 1 156 736 o / 17 379 lignes, day.csv 57 569 o / 731 lignes, Readme.txt 5 607 o).
 
 **Problème :** de combien la météo dégradée (brume, pluie/neige) fait-elle baisser les locations horaires de vélos par rapport à un temps clair ? La baisse est-elle plus forte pour les usagers occasionnels que pour les abonnés ? On compare à heure de la journée et type de jour (ouvré / non ouvré) identiques, pour ne pas confondre l'effet de la météo avec celui du calendrier.
 
@@ -18,9 +18,8 @@
 ```bash
 git clone https://github.com/mohamedanane454/bigdata_project.git && cd bigdata_project
 uv sync                                   # trino, duckdb, pandas
-# si les identifiants S3 ont expire : coller le script S3 du compte Onyxia, puis donner
-# les nouveaux identifiants a Polaris et Trino (secret polaris-s3) et redemarrer les pods :
-#   kubectl rollout restart deployment/polaris deployment/trino-coordinator
+# identifiants S3 expires : coller le script S3 du compte Onyxia (profil default), puis
+./src/refresh_s3_k8s.sh                   # met a jour le secret polaris-s3, redemarre Polaris et Trino
 ./src/run_step.sh 01_ingest_raw.sh        # telechargement + depot brut sur S3
 ./src/run_step.sh 02_spark_silver         # Spark : controles qualite + tables Iceberg silver (Polaris)
 ./src/run_step.sh 03_trino_gold           # Trino : tables gold + export CSV du resultat final
@@ -31,4 +30,4 @@ uv sync                                   # trino, duckdb, pandas
 ./src/run_step.sh 08_evidence_k8s.sh      # preuve : pods Polaris / Trino du namespace
 # ou tout d'un coup : ./src/run_all.sh
 ```
-Chaque étape est rejouable (tables en `CREATE OR REPLACE`, fichiers S3 écrasés) : en cas d'échec, corriger puis relancer la même étape. Chaque exécution écrit sa trace horodatée dans `evidence/logs/<etape>.log`. Les captures numérotées sont dans `evidence/`, le code dans `src/`, les manifests Helm/Kubernetes dans `k8s/`.
+Chaque étape est rejouable (tables en `CREATE OR REPLACE`, fichiers S3 écrasés) : en cas d'échec, corriger puis relancer la même étape. Chaque exécution écrit sa trace horodatée dans `evidence/logs/<etape>.log`. Dernière exécution complète : 10/12/2026 (toutes les étapes en code retour 0). Les captures numérotées sont dans `evidence/` (01 ingestion, 02 Spark silver, 03 Trino gold, 04 vérification DuckDB, 05 table x100, 06 mesures, 07 contenu S3, 08 pods Kubernetes), le code dans `src/`, les manifests Helm/Kubernetes dans `k8s/`.
