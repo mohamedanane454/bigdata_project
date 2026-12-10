@@ -1,6 +1,6 @@
 # Effet de la météo sur les locations de vélos – Framework Big Data (ING4 Gr06)
 
-**Auteur :** ANANE Mohamed (projet réalisé seul, groupe 06)
+**Auteurs :** ANANE Mohamed, BOUZIANE Yassine (binôme, ING4 groupe 06)
 
 **Prérequis :** service Onyxia `vscode-pyspark` (namespace `user-m-anane-ece`), profil AWS `default` à jour (script S3 du compte Onyxia), Polaris déployé (module 09, `k8s/polaris`) et Trino 480 déployé (module 10, `k8s/trino`) avec le secret `polaris-s3` à jour, fichier `/home/onyxia/work/polaris-lab/.polaris-credentials.env` (principaux `dev`/`analyst`), `uv`, `spark-submit` et `duckdb` (fournis par l'image).
 
