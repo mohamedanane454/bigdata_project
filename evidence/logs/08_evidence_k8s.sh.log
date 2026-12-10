@@ -1,0 +1,29 @@
+=== Onyxia namespace: user-m-anane-ece | 2026-12-10 13:10:50 CET | etape: 08_evidence_k8s.sh ===
+--- pods du namespace user-m-anane-ece
+NOM                                  STATUT      NOEUD        DEBUT
+polaris-5bd74f5fb6-8kwmz             Running     compute-03   2026-12-10T11:53:25Z
+polaris-bootstrap-7nk6q              Succeeded   compute-02   2026-11-04T13:09:29Z
+polaris-postgresql-0                 Running     compute-02   2026-12-10T11:51:33Z
+trino-coordinator-7687cc6b94-5wp2v   Running     compute-02   2026-12-10T11:55:07Z
+vscode-pyspark-123865-0              Running     compute-01   2026-11-25T01:43:04Z
+
+--- deploiements et statefulsets (image, CPU demandee, memoire max)
+NOM                     PRETS    IMAGE                                                   CPU_REQ   MEM_LIM
+hop-web                 <none>   docker.io/apache/hop-web:2.19.0                         100m      2000Mi
+polaris                 1        apache/polaris:1.8.0                                    100m      512Mi
+trino-coordinator       1        trinodb/trino:480                                       50m       1Gi
+polaris-postgresql      1        registry-1.docker.io/bitnami/postgresql:latest          50m       256Mi
+vscode-pyspark-123865   1        inseefrlab/onyxia-vscode-pyspark:py3.13.15-spark4.1.1   200m      2000Mi
+
+--- quota du namespace
+--------          ----    ----
+count/pods        5       8
+limits.cpu        3750m   4
+limits.memory     3792Mi  4Gi
+requests.cpu      400m    1
+requests.memory   1008Mi  1Gi
+requests.storage  12Gi    20Gi
+
+--- Trino : version 480 | state ACTIVE | uptime 15.32m
+--- Polaris : health UP | Database connections health check=UP, MongoDB connection health check=UP
+=== fin 08_evidence_k8s.sh | code retour 0 | duree totale 570 ms | 2026-12-10 13:10:51 CET ===

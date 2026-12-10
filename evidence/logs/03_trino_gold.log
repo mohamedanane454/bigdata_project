@@ -1,9 +1,9 @@
-=== Onyxia namespace: user-m-anane-ece | 2026-11-11 17:12:53 CET | etape: 03_trino_gold ===
+=== Onyxia namespace: user-m-anane-ece | 2026-12-10 13:00:34 CET | etape: 03_trino_gold ===
   trino_version
 0           480
-[ 1.94 s] CREATE SCHEMA IF NOT EXISTS lakehouse.bike_gold
-[27.05 s] CREATE OR REPLACE TABLE lakehouse.bike_gold.hourly_profile AS
-[ 7.80 s] CREATE OR REPLACE TABLE lakehouse.bike_gold.weather_impact AS
+[ 1.31 s] CREATE SCHEMA IF NOT EXISTS lakehouse.bike_gold
+[30.77 s] CREATE OR REPLACE TABLE lakehouse.bike_gold.hourly_profile AS
+[10.26 s] CREATE OR REPLACE TABLE lakehouse.bike_gold.weather_impact AS
             Table
 0  hourly_profile
 1  weather_impact
@@ -29,6 +29,6 @@ day_type  user_type weather_group  n_hours  avg_rentals_per_hour  expected_if_cl
      off      total          mist     1353                156.68             180.75                -13.3
      off      total     rain_snow      380                108.07             207.14                -47.8
 
-Lecture du resultat final : 1.00 s
+Lecture du resultat final : 2.05 s
 Export CSV : s3://user-m-anane-ece/bigdata_project/processed/weather_impact.csv
-=== fin 03_trino_gold | code retour 0 | duree totale 43793 ms | 2026-11-11 17:13:36 CET ===
+=== fin 03_trino_gold | code retour 0 | duree totale 59289 ms | 2026-12-10 13:01:34 CET ===

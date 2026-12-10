@@ -1,5 +1,5 @@
-=== Onyxia namespace: user-m-anane-ece | 2026-11-11 17:10:01 CET | etape: 02_spark_silver ===
-Spark 4.1.1 pret en 6.3 s
+=== Onyxia namespace: user-m-anane-ece | 2026-12-10 12:58:36 CET | etape: 02_spark_silver ===
+Spark 4.1.1 pret en 7.3 s
 Controles de qualite sur hour.csv :
   [ 17379] lignes lues dans hour.csv -> aucun
   [     0] valeurs illisibles (NULL apres typage) -> lignes exclues
@@ -18,7 +18,7 @@ Controles de qualite sur hour.csv :
   [  2180] vitesse du vent = 0 (valeur manquante) -> mise a NULL
   [     3] meteo = 4 (pluie forte, tres rare) -> fusionnee avec 3 dans 'rain_snow'
   [     0] jours ou somme horaire != day.csv -> aucun
-Transformation + ecriture Iceberg : 30.4 s
+Transformation + ecriture Iceberg : 63.6 s
 Tables ecrites dans Polaris : polaris.bike_silver.hourly (17379 lignes, partitionnee par year), polaris.bike_silver.quality_report (11 controles)
-Duree totale du job Spark : 37.6 s
-=== fin 02_spark_silver | code retour 0 | duree totale 45274 ms | 2026-11-11 17:10:46 CET ===
+Duree totale du job Spark : 72.3 s
+=== fin 02_spark_silver | code retour 0 | duree totale 83327 ms | 2026-12-10 12:59:59 CET ===

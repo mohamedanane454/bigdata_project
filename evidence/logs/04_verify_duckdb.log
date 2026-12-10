@@ -1,7 +1,7 @@
-=== Onyxia namespace: user-m-anane-ece | 2026-11-11 17:14:22 CET | etape: 04_verify_duckdb ===
-DuckDB 2.0.0 : calcul depuis le CSV brut en 1.56 s
+=== Onyxia namespace: user-m-anane-ece | 2026-12-10 13:02:28 CET | etape: 04_verify_duckdb ===
+DuckDB 2.0.0 : calcul depuis le CSV brut en 0.58 s
 day_type  user_type weather_group  n_hours_duckdb  n_hours_trino  pct_change_vs_clear_duckdb  pct_change_vs_clear_trino
-     off     casual         clear            3781           3781                        -0.0                        0.0
+     off     casual         clear            3781           3781                         0.0                        0.0
      off     casual          mist            1353           1353                       -19.9                      -19.9
      off     casual     rain_snow             380            380                       -57.2                      -57.2
      off registered         clear            3781           3781                        -0.0                        0.0
@@ -22,4 +22,4 @@ day_type  user_type weather_group  n_hours_duckdb  n_hours_trino  pct_change_vs_
 
 Lignes comparees : 18 | ecart maximal sur toutes les colonnes : 0.0
 VERIFICATION OK : DuckDB (depuis le CSV brut) et Trino (depuis Iceberg) donnent le meme resultat
-=== fin 04_verify_duckdb | code retour 0 | duree totale 3829 ms | 2026-11-11 17:14:26 CET ===
+=== fin 04_verify_duckdb | code retour 0 | duree totale 2870 ms | 2026-12-10 13:02:31 CET ===
